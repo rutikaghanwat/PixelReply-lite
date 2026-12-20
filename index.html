@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PixelReplay — Pixel Art Studio</title>
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div><h1>PixelReplay</h1><p>Create. Undo. Replay.</p></div>
+    </div>
+    <span class="save-status" id="saveStatus" role="status">Saved locally</span>
+  </header>
+
+  <main class="studio">
+    <section class="editor" aria-labelledby="editorTitle">
+      <div class="section-heading">
+        <div><p class="eyebrow">PIXEL ART STUDIO</p><h2 id="editorTitle">Drawing board</h2></div>
+        <span class="size-badge">16 × 16</span>
+      </div>
+      <div id="grid" class="grid" role="group" aria-label="16 by 16 pixel drawing board"></div>
+      <p class="hint">Click or drag across the grid to draw.</p>
+    </section>
+
+    <aside class="controls" aria-label="Editor controls">
+      <section class="control-section">
+        <h2>Color palette</h2>
+        <p class="description">Choose a color to paint with.</p>
+        <div class="palette" id="palette"></div>
+        <label class="custom-color" for="customColor">Custom color <input type="color" id="customColor" value="#6655d8"></label>
+        <button id="eraser" type="button" aria-pressed="false">Eraser</button>
+      </section>
+      <section class="control-section">
+        <h2>History</h2>
+        <div class="button-row">
+          <button id="undo" type="button" disabled>Undo</button>
+          <button id="redo" type="button" disabled>Redo</button>
+        </div>
+        <p class="description shortcuts">Ctrl + Z / Ctrl + Y</p>
+      </section>
+      <section class="control-section">
+        <h2>Time-lapse</h2>
+        <label class="speed-label" for="speed">Playback speed</label>
+        <select id="speed"><option value="1">1x</option><option value="2">2x</option><option value="4">4x</option></select>
+        <div class="button-row replay-row">
+          <button id="replay" class="primary" type="button">Replay</button>
+          <button id="stop" type="button" hidden>Stop Replay</button>
+        </div>
+        <p id="replayStatus" class="description" role="status">Ready to replay</p>
+      </section>
+      <section class="control-section clear-section">
+        <button id="clear" type="button">Clear Board</button>
+      </section>
+    </aside>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>
